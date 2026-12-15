@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ECOBANK SATAS – Bank Sampah Sekolah</title>
+<meta name="claude:search" content="Tampilan aplikasi pengelolaan bank sampah sekolah bernama ECOBANK SATAS. Admin mengelola siswa, setoran sampah, dan penukaran poin; siswa melihat saldo dan riwayat. Bernuansa hijau emerald, putih, dan krem. Mulai dari data kosong; mode latihan dengan daftar akun siswa, data tersimpan di browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf6ec;--card:#fff;--tx:#1d2b24;--mut:#6b7a72;--pri:#059669;--pri2:#047857;--soft:#d1fae5;--bd:#e7e2d3;--warn:#fef3c7;--warnt:#92400e;--side:#064e3b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--card:#16241d;--tx:#e8f1ec;--mut:#93a89c;--soft:#12392b;--bd:#26382f;--warn:#3a2f10;--warnt:#fcd34d;--side:#052e22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--card:#16241d;--tx:#e8f1ec;--mut:#93a89c;--soft:#12392b;--bd:#26382f;--warn:#3a2f10;--warnt:#fcd34d;--side:#052e22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Inter","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{margin:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;flex:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:32px;width:100%;max-width:400px;box-shadow:0 10px 30px rgba(6,78,59,.08)}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--pri2)}.btn.full{width:100%;justify-content:center;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--bd)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.note{background:var(--warn);color:var(--warnt);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:16px}
+.err{color:#b91c1c;font-size:13px;margin-top:10px;min-height:18px}
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:var(--side);color:#d1fae5;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex:none}
+.side .brand{color:#fff;padding:4px 8px 18px}
+.side a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;cursor:pointer}
+.side a:hover{background:rgba(255,255,255,.08)}.side a.on{background:var(--pri);color:#fff}
+.side .sp{flex:1}
+.main{flex:1;min-width:0;padding:24px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top h1{font-size:22px;flex:1}
+.menu{display:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;color:var(--tx);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.stat .l{color:var(--mut);font-size:13px}.stat .v{font-size:26px;font-weight:700;margin-top:4px}
+.stat .ic{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--pri);display:grid;place-items:center;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.card h3{font-size:16px;margin-bottom:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{background:var(--soft);color:var(--pri2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.tag.out{background:var(--warn);color:var(--warnt)}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.bar input{max-width:320px}
+.form{max-width:520px}
+.calc{background:var(--soft);border-radius:12px;padding:14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.calc b{font-size:24px;color:var(--pri2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2b24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:90vw;z-index:30;display:none}
+.hero{background:linear-gradient(135deg,#059669,#047857);color:#fff;border-radius:20px;padding:24px;margin-bottom:16px}
+.hero .big{font-size:40px;font-weight:700}
+.scrim{display:none}
+@media(max-width:860px){
+.side{position:fixed;left:-260px;z-index:20;transition:left .2s;width:250px}.side.open{left:0}
+.scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}
+.menu{display:block}.grid2{grid-template-columns:1fr}.main{padding:16px}}
+@media (orientation:landscape) and (max-height:560px){
+.side{width:200px;padding:10px 8px;gap:2px;overflow-y:auto}
+.side .brand{padding:0 6px 8px;font-size:14px}
+.side a{padding:6px 10px;font-size:14px}
+.main{padding:10px 16px}.top{margin-bottom:10px}.top h1{font-size:18px}
+.cards{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.card{padding:12px}.card h3{margin-bottom:8px}
+.stat .ic{display:none}.stat .v{font-size:20px}
+.hero{padding:14px;margin-bottom:10px}.hero .big{font-size:28px}
+th,td{padding:6px}
+.login{padding:10px}.lbox{padding:16px 22px;max-width:420px}
+.lbox h1{font-size:20px!important;margin-top:8px!important}
+label{margin:8px 0 3px}input,select,textarea{padding:6px 10px}
+.btn.full{margin-top:10px}.note{margin-top:8px;padding:6px 10px}.calc{padding:8px;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ====== LAPISAN DATA ======
+   Mode latihan: data kosong di awal dan disimpan di localStorage browser ini saja (bukan database).
+   Saat database siap, ganti isi objek `api` dengan pemanggilan server dan `auth` dengan autentikasi sungguhan. */
+const KEY="ecobank-satas-latihan";
+const JENIS=[{n:"Plastik",p:80},{n:"Kertas",p:50},{n:"Kardus",p:40},{n:"Logam",p:150},{n:"Kaca",p:60}];
+let DB={admin:null,siswa:[],trx:[],seq:0};
+try{const r=localStorage.getItem(KEY);if(r)DB=JSON.parse(r)}catch(e){}
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+if(DB.rates)JENIS.forEach(j=>{if(DB.rates[j.n]!=null)j.p=DB.rates[j.n]});
+const api={
+ siswa:()=>DB.siswa,jenis:()=>JENIS,trx:()=>DB.trx,
+ cari:id=>DB.siswa.find(s=>s.id===id),
+ tambahSiswa(nama,kelas,pw){const id="S"+String(++DB.seq).padStart(3,"0");DB.siswa.push({id,nama,kelas,pw,poin:0});simpan();return id},
+ ajukan(sid,j,kg){DB.trx.unshift({id:Date.now(),tgl:new Date().toISOString().slice(0,10),sid,tipe:"Setoran",ket:j.n+" "+kg+" kg",poin:Math.round(j.p*kg),kg,st:"Menunggu"});simpan()},
+ catat(sid,tipe,ket,poin,kg){api.cari(sid).poin+=poin;DB.trx.unshift({tgl:new Date().toISOString().slice(0,10),sid,tipe,ket,poin,kg:kg||0});simpan()},
+ ringkasan(){const st=DB.trx.filter(t=>t.tipe==="Setoran"&&!t.st);return{siswa:DB.siswa.length,kg:+st.reduce((a,t)=>a+t.kg,0).toFixed(1),setoran:st.length,poin:st.reduce((a,t)=>a+t.poin,0)}},
+ grafik(){const o=[];for(let i=5;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10);o.push([d.toLocaleDateString("id-ID",{weekday:"short"}),+DB.trx.filter(t=>t.tipe==="Setoran"&&!t.st&&t.tgl===k).reduce((a,t)=>a+t.kg,0).toFixed(1)])}return o},
+ reset(){DB={admin:DB.admin,rates:DB.rates,siswa:[],trx:[],seq:0};simpan()}
+};
+const auth={user:null}; // {role:"admin"|"siswa", id}
+
+/* ====== UTIL ====== */
+const NAMA="ECOBANK SATAS";
+const $=(s,r=document)=>r.querySelector(s);
+const nf=n=>n.toLocaleString("id-ID");
+const IC={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.2.6 3.5 2.6 3.5 6"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-4.5-.5M12 8c2-4 6-3 4.5-.5"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ out:'<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const logo=`<span class="logo" style="color:#fff">${ic("leaf")}</span>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
+const BELUM="Pratinjau tampilan: data belum disimpan karena database belum terhubung.";
+
+/* ====== HALAMAN ====== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tgl=t=>new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+const ADMIN=[["dashboard","Dashboard","home"],["siswa","Data Siswa","users"],["setoran","Setoran Sampah","box"],["penukaran","Penukaran Poin","gift"],["riwayat","Riwayat Transaksi","list"],["laporan","Laporan","chart"],["pengaturan","Pengaturan","gear"]];
+const stat=(i,l,v)=>`<div class="card stat"><div class="ic">${ic(i)}</div><div class="l">${l}</div><div class="v">${v}</div></div>`;
+const opsSiswa=()=>DB.siswa.map(s=>`<option value="${s.id}">${s.id} – ${esc(s.nama)}</option>`).join("");
+const kosong=()=>`<div class="card"><p style="margin:0;color:var(--mut)">Belum ada siswa terdaftar. Tambahkan dulu di <a href="#siswa" style="color:var(--pri)">Data Siswa</a>, atau minta siswa mendaftar akun.</p></div>`;
+const trxRows=(l,adm)=>l.map(t=>`<tr><td>${tgl(t.tgl)}</td>${adm?`<td>${esc((api.cari(t.sid)||{nama:t.sid}).nama)}</td>`:""}<td><span class="tag ${t.tipe=="Penukaran"||t.st?"out":""}">${t.st||t.tipe}</span></td><td>${esc(t.ket)}</td><td>${t.poin>0?"+":""}${nf(t.poin)}</td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mut)">Belum ada data.</td></tr>`;
+
+const avatar=(s,z)=>s.foto?`<img src="${s.foto}" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none">`:`<span style="width:${z}px;height:${z}px;border-radius:50%;background:var(--soft);color:var(--pri2);display:grid;place-items:center;font-weight:700;font-size:${Math.round(z/2.4)}px;flex:none">${esc(s.nama.charAt(0).toUpperCase())}</span>`;
+const pages={
+profil(){const s=api.cari(auth.user.id);return `<div class="card form"><div style="display:flex;align-items:center;gap:16px">${avatar(s,84)}<div><b style="font-size:18px">${esc(s.nama)}</b><div style="color:var(--mut)">Kelas ${esc(s.kelas)} · ID ${s.id}</div></div></div>
+ <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost sm" onclick="$('#pf').click()">Ganti foto</button>${s.foto?`<button class="btn ghost sm" onclick="hapusFoto()">Hapus foto</button>`:""}<input id="pf" type="file" accept="image/*" hidden></div>
+ <label>Nama</label><input id="pn" value="${esc(s.nama)}"><label>Bio</label><textarea id="pb" rows="3" maxlength="160" placeholder="Ceritakan sedikit tentang dirimu">${esc(s.bio||"")}</textarea>
+ <div class="err" id="pm"></div><button class="btn" onclick="simpanProfil()">Simpan Profil</button></div>
+ <div class="card form" style="margin-top:14px"><h3>Ganti Password</h3><label>Password lama</label><input id="w1" type="password"><label>Password baru</label><input id="w2" type="password"><div class="err" id="wm"></div><button class="btn" onclick="gantiPw()">Ganti Password</button></div>`},
+dashboard(){const r=api.ringkasan(),g=api.grafik(),mx=Math.max(1,...g.map(x=>x[1]));
+ const bars=g.map((x,i)=>{const h=x[1]/mx*130;return `<rect x="${20+i*52}" y="${150-h}" width="32" height="${h}" rx="6" fill="#059669"/><text x="${36+i*52}" y="170" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${x[0]}</text>${x[1]>0?`<text x="${36+i*52}" y="${144-h}" text-anchor="middle" font-size="11" fill="currentColor">${x[1]}</text>`:""}`}).join("");
+ const t=api.trx().slice(0,5);
+ return `<div class="cards">${stat("users","Total siswa terdaftar",r.siswa)}${stat("box","Total sampah terkumpul",r.kg+" kg")}${stat("list","Total setoran",r.setoran)}${stat("gift","Total poin diberikan",nf(r.poin))}</div>
+ <div class="grid2"><div class="card"><h3>Setoran sampah 6 hari terakhir (kg)</h3><svg viewBox="0 0 340 180" style="width:100%">${bars}</svg></div>
+ <div class="card"><h3>Transaksi terbaru</h3>${t.length?`<div class="tw"><table><tbody>${t.map(x=>`<tr><td>${esc((api.cari(x.sid)||{nama:x.sid}).nama)}<br><small style="color:var(--mut)">${esc(x.ket)}</small></td><td style="text-align:right">${x.poin>0?"+":""}${nf(x.poin)}</td></tr>`).join("")}</tbody></table></div>`:`<p style="color:var(--mut);margin:0">Belum ada transaksi.</p>`}</div></div>
+ <p class="note">Prototipe: data tersimpan di browser perangkat ini, belum di database server.</p>`},
+siswa(){return `<div class="bar"><input id="cari" placeholder="Cari nama atau ID siswa…"><button class="btn" onclick="formSiswa()">${ic("plus")} Tambah Siswa</button></div><div id="fm"></div>
+ <div class="card"><div class="tw"><table><thead><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Total Poin</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table></div></div>`},
+setoran(){if(!DB.siswa.length)return kosong();return pengajuan()+`<div class="card form"><h3>Catat Setoran Sampah</h3>
+ <label>Siswa</label><select id="ss">${opsSiswa()}</select>
+ <label>Jenis sampah</label><select id="sj">${JENIS.map((j,i)=>`<option value="${i}">${j.n}</option>`).join("")}</select>
+ <label>Berat (kg)</label><input id="sb" type="number" min="0" step="0.1" placeholder="0,0">
+ <p style="color:var(--mut);margin:10px 0 0">Nilai: <b id="sp"></b> poin per kg</p>
+ <div class="calc"><span>Poin yang didapat</span><b id="sh">0</b></div>
+ <div class="err" id="se"></div><button class="btn full" onclick="kirimSetoran()">Simpan Setoran</button></div>`},
+penukaran(){if(!DB.siswa.length)return kosong();return `<div class="card form"><h3>Penukaran Poin</h3>
+ <label>Siswa</label><select id="ps">${opsSiswa()}</select>
+ <div class="calc"><span>Saldo poin</span><b id="psal"></b></div>
+ <label>Poin yang ditukarkan</label><input id="pj" type="number" min="0" placeholder="0">
+ <label>Keterangan penukaran</label><textarea id="pk" rows="3" placeholder="Contoh: Buku tulis"></textarea>
+ <div class="err" id="pe"></div><button class="btn full" onclick="kirimTukar()">Konfirmasi Penukaran</button></div>`},
+riwayat(){return `<div class="card"><div class="tw"><table><thead><tr><th>Tanggal</th><th>Siswa</th><th>Jenis</th><th>Keterangan</th><th>Poin</th></tr></thead><tbody>${trxRows(api.trx(),true)}</tbody></table></div></div>`},
+laporan(){const r=api.ringkasan(),st=DB.trx.filter(t=>t.tipe==="Setoran"&&!t.st),pk=DB.trx.filter(t=>t.tipe==="Penukaran").reduce((a,t)=>a-t.poin,0),kg=l=>+l.reduce((a,t)=>a+t.kg,0).toFixed(1);
+ const jn=JENIS.map(j=>{const l=st.filter(t=>t.ket.startsWith(j.n+" "));return `<tr><td>${j.n}</td><td>${l.length}</td><td>${kg(l)} kg</td><td>${nf(l.reduce((a,t)=>a+t.poin,0))}</td></tr>`}).join("");
+ const sw=DB.siswa.map(s=>{const l=st.filter(t=>t.sid===s.id);return `<tr><td>${s.id}</td><td>${esc(s.nama)}</td><td>${esc(s.kelas)}</td><td>${kg(l)} kg</td><td>${nf(s.poin)}</td></tr>`}).join("")||`<tr><td colspan="5" style="color:var(--mut)">Belum ada siswa.</td></tr>`;
+ return `<div class="cards">${stat("users","Total siswa",r.siswa)}${stat("box","Sampah terkumpul",r.kg+" kg")}${stat("gift","Poin diberikan",nf(r.poin))}${stat("list","Poin ditukarkan",nf(pk))}</div>
+ <div class="card" style="margin-bottom:14px"><h3>Rekap per jenis sampah</h3><div class="tw"><table><thead><tr><th>Jenis</th><th>Setoran</th><th>Berat</th><th>Poin</th></tr></thead><tbody>${jn}</tbody></table></div></div>
+ <div class="card"><h3>Rekap per siswa</h3><div class="tw"><table><thead><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Total berat</th><th>Saldo poin</th></tr></thead><tbody>${sw}</tbody></table></div></div>`},
+pengaturan(){return `<div class="card form"><h3>Poin per Kilogram</h3><p style="color:var(--mut)">Nilai ini dipakai untuk setoran berikutnya. Setoran yang sudah tercatat tidak berubah.</p>${JENIS.map((j,i)=>`<label>${j.n}</label><input id="rt${i}" type="number" min="0" value="${j.p}">`).join("")}<div class="err" id="re"></div><button class="btn" style="margin-top:14px" onclick="simpanRate()">Simpan Nilai Poin</button></div>
+ <div class="card form" style="margin-top:14px"><h3>Data</h3><p style="color:var(--mut)">Hapus semua data siswa dan transaksi. Akun admin tetap ada.</p><button class="btn ghost" id="rb" onclick="resetData()">Hapus semua data siswa dan transaksi</button></div>`},
+beranda(){const s=api.cari(auth.user.id),t=DB.trx.filter(x=>x.sid===s.id),kg=+t.filter(x=>x.tipe=="Setoran"&&!x.st).reduce((a,x)=>a+x.kg,0).toFixed(1);
+ return `<div class="hero"><div style="opacity:.85">Halo, ${esc(s.nama)}</div><div style="opacity:.85;font-size:13px">Kelas ${esc(s.kelas)} · ID nasabah ${s.id}</div>${s.bio?`<div style="opacity:.9;font-size:13px;margin-top:6px">${esc(s.bio)}</div>`:""}<div style="margin-top:14px;opacity:.85">Saldo poin</div><div class="big">${nf(s.poin)}</div></div>
+ <div class="cards">${stat("box","Total sampah disetorkan",kg+" kg")}</div>
+ <div class="card form" style="margin-bottom:14px"><h3>Ajukan Setoran Sampah</h3><label>Jenis sampah</label><select id="sj">${JENIS.map((j,i)=>`<option value="${i}">${j.n}</option>`).join("")}</select><label>Berat (kg)</label><input id="sb" type="number" min="0" step="0.1" placeholder="0,0"><p style="color:var(--mut);margin:10px 0 0">Nilai: <b id="sp"></b> poin per kg</p><div class="calc"><span>Perkiraan poin</span><b id="sh">0</b></div><div class="err" id="se"></div><button class="btn full" onclick="ajukan()">Kirim Pengajuan</button><p style="color:var(--mut);font-size:13px;margin:10px 0 0">Poin masuk ke saldo setelah admin memeriksa dan menerima setoran.</p></div>
+ <div class="grid2"><div class="card"><h3>Riwayat setoran</h3><div class="tw"><table><tbody>${trxRows(t.filter(x=>x.tipe=="Setoran"))}</tbody></table></div></div>
+ <div class="card"><h3>Riwayat penukaran poin</h3><div class="tw"><table><tbody>${trxRows(t.filter(x=>x.tipe=="Penukaran"))}</tbody></table></div></div></div>`}
+};
+
+/* ====== AKSI ====== */
+let ARM=null,RST=false;
+function tabel(){const q=$("#cari").value.toLowerCase(),l=DB.siswa.filter(s=>(s.nama+s.id).toLowerCase().includes(q));
+ $("#tb").innerHTML=l.map(s=>`<tr><td>${s.id}</td><td><span style="display:inline-flex;align-items:center;gap:8px">${avatar(s,26)}${esc(s.nama)}</span></td><td>${esc(s.kelas)}</td><td>${nf(s.poin)}</td><td><button class="btn ghost sm" onclick="formSiswa('${s.id}')">Edit</button> <button class="btn ghost sm" onclick="hapus('${s.id}')">${ARM===s.id?"Yakin hapus?":"Hapus"}</button></td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mut)">${DB.siswa.length?"Siswa tidak ditemukan.":"Belum ada siswa. Klik Tambah Siswa atau minta siswa mendaftar akun."}</td></tr>`}
+function hapus(id){if(ARM!==id){ARM=id;tabel();return}DB.siswa=DB.siswa.filter(s=>s.id!==id);DB.trx=DB.trx.filter(t=>t.sid!==id);ARM=null;simpan();tabel();toast("Siswa dihapus.")}
+function formSiswa(id){const s=id?api.cari(id):{nama:"",kelas:""};
+ $("#fm").innerHTML=`<div class="card form" style="margin-bottom:14px"><h3>${id?"Edit":"Tambah"} Siswa</h3><label>Nama</label><input id="fn" value="${esc(s.nama)}"><label>Kelas</label><input id="fk" value="${esc(s.kelas)}" placeholder="Contoh: VII-A"><label>Password${id?" (kosongkan jika tidak diubah)":""}</label><input id="fp" type="password"><div class="err" id="fe"></div><button class="btn" onclick="simpanSiswa('${id||""}')">Simpan</button> <button class="btn ghost" onclick="$('#fm').innerHTML=''">Batal</button></div>`}
+function simpanSiswa(id){const n=$("#fn").value.trim(),k=$("#fk").value.trim(),p=$("#fp").value;
+ if(!n||!k||(!id&&p.length<4))return $("#fe").textContent="Nama, kelas"+(id?"":", dan password (min. 4 karakter)")+" wajib diisi.";
+ if(id){const s=api.cari(id);s.nama=n;s.kelas=k;if(p)s.pw=p;simpan();toast("Data siswa diperbarui.")}else{toast("Siswa ditambahkan dengan ID "+api.tambahSiswa(n,k,p))}
+ $("#fm").innerHTML="";tabel()}
+function kirimSetoran(){const j=JENIS[$("#sj").value],b=parseFloat($("#sb").value),sid=$("#ss").value;
+ if(!(b>0))return $("#se").textContent="Masukkan berat lebih dari 0 kg.";
+ const p=Math.round(j.p*b);api.catat(sid,"Setoran",j.n+" "+b+" kg",p,b);
+ toast("Setoran tersimpan: +"+nf(p)+" poin untuk "+api.cari(sid).nama+".");$("#sb").value="";$("#se").textContent="";inits.setoran()}
+function kirimTukar(){const s=api.cari($("#ps").value),j=parseInt($("#pj").value)||0,k=$("#pk").value.trim(),e=$("#pe");
+ if(j<=0)return e.textContent="Masukkan jumlah poin lebih dari 0.";
+ if(j>s.poin)return e.textContent="Poin melebihi saldo siswa.";
+ if(!k)return e.textContent="Keterangan penukaran wajib diisi.";
+ api.catat(s.id,"Penukaran",k,-j);toast("Penukaran berhasil. Saldo "+s.nama+": "+nf(s.poin)+" poin.");$("#pj").value="";$("#pk").value="";e.textContent="";inits.penukaran()}
+const pengajuan=()=>{const l=DB.trx.filter(t=>t.st==="Menunggu");if(!l.length)return "";return `<div class="card" style="margin-bottom:14px"><h3>Pengajuan setoran dari siswa (${l.length})</h3><div class="tw"><table><tbody>${l.map(t=>`<tr><td>${tgl(t.tgl)}</td><td>${esc((api.cari(t.sid)||{nama:t.sid}).nama)}</td><td>${esc(t.ket)}</td><td>+${nf(t.poin)}</td><td><button class="btn sm" onclick="putus(${t.id},1)">Terima</button> <button class="btn ghost sm" onclick="putus(${t.id},0)">Tolak</button></td></tr>`).join("")}</tbody></table></div><p style="color:var(--mut);font-size:13px;margin:10px 0 0">Timbang sampahnya dulu, lalu terima atau tolak.</p></div>`};
+function putus(id,ok){const t=DB.trx.find(x=>x.id===id);if(!t)return;if(ok){api.cari(t.sid).poin+=t.poin;delete t.st;toast("Setoran diterima.")}else{t.st="Ditolak";toast("Setoran ditolak.")}simpan();route()}
+function ajukan(){const j=JENIS[$("#sj").value],b=parseFloat($("#sb").value);
+ if(!(b>0))return $("#se").textContent="Masukkan berat lebih dari 0 kg.";
+ api.ajukan(auth.user.id,j,b);toast("Pengajuan terkirim. Menunggu pemeriksaan admin.");route()}
+function fotoBaru(f){if(!f)return;const m=$("#pm");
+ if(!f.type.startsWith("image/"))return m.textContent="File harus berupa gambar.";
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=200,k=Math.min(im.width,im.height),cx=c.getContext("2d");c.width=c.height=z;cx.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);api.cari(auth.user.id).foto=c.toDataURL("image/jpeg",.8);simpan();toast("Foto profil diganti.");route()};im.onerror=()=>m.textContent="Gambar tidak bisa dibaca.";im.src=r.result};r.readAsDataURL(f)}
+function hapusFoto(){delete api.cari(auth.user.id).foto;simpan();route()}
+function simpanProfil(){const s=api.cari(auth.user.id),n=$("#pn").value.trim();if(!n)return $("#pm").textContent="Nama tidak boleh kosong.";s.nama=n;s.bio=$("#pb").value.trim();simpan();toast("Profil disimpan.");route()}
+function gantiPw(){const s=api.cari(auth.user.id),m=$("#wm");if($("#w1").value!==s.pw)return m.textContent="Password lama salah.";if($("#w2").value.length<4)return m.textContent="Password baru minimal 4 karakter.";s.pw=$("#w2").value;simpan();toast("Password diganti.");route()}
+function simpanRate(){const v=JENIS.map((j,i)=>parseInt($("#rt"+i).value));if(v.some(x=>!(x>=0)))return $("#re").textContent="Isi semua nilai dengan angka 0 atau lebih.";DB.rates={};JENIS.forEach((j,i)=>{j.p=v[i];DB.rates[j.n]=v[i]});simpan();toast("Nilai poin disimpan.")}
+function resetData(){if(!RST){RST=true;$("#rb").textContent="Klik lagi untuk menghapus SEMUA data";return}api.reset();RST=false;toast("Data latihan dihapus.");route()}
+const inits={
+siswa(){$("#cari").oninput=tabel;tabel()},
+beranda(){inits.setoran()},
+profil(){$("#pf").onchange=e=>fotoBaru(e.target.files[0])},
+setoran(){if(!$("#sj"))return;const f=()=>{const j=JENIS[$("#sj").value],b=parseFloat($("#sb").value)||0;$("#sp").textContent=j.p;$("#sh").textContent=nf(Math.round(j.p*b))};["sj","sb"].forEach(i=>$("#"+i).oninput=f);f()},
+penukaran(){if(!$("#ps"))return;const f=()=>{$("#psal").textContent=nf(api.cari($("#ps").value).poin)};$("#ps").oninput=f;f()}
+};
+
+/* ====== LOGIN, DAFTAR & ROUTER ====== */
+function renderLogin(){$("#root").innerHTML=`<div class="login"><div class="lbox">
+ <div class="brand" style="font-size:18px">${logo}${NAMA}</div>
+ <h1 style="font-size:24px;margin-top:22px">Bank Sampah Sekolah</h1><p style="color:var(--mut);margin:4px 0 0">Masuk untuk melanjutkan</p>
+ <label>ID pengguna</label><input id="uid" placeholder="ID pengguna" autocomplete="off">
+ <label>Password</label><input id="upw" type="password" placeholder="Password">
+ <div class="err" id="le"></div>
+ <button class="btn full" id="go">Masuk</button>
+ <p style="text-align:center;margin:16px 0 0">Siswa baru? <a href="#daftar" style="color:var(--pri);font-weight:600">Daftar akun</a></p>
+ <div class="note">Prototipe: data tersimpan di browser perangkat ini, belum di database server.</div></div></div>`;
+ const go=()=>{const id=$("#uid").value.trim().toUpperCase(),pw=$("#upw").value,s=api.cari(id);
+  if(DB.admin&&id===DB.admin.id&&pw===DB.admin.pw)auth.user={role:"admin"};else if(s&&s.pw===pw)auth.user={role:"siswa",id};
+  else{$("#le").textContent="ID atau password salah.";return}
+  location.hash=auth.user.role==="admin"?"dashboard":"beranda"};
+ $("#go").onclick=go;$("#upw").onkeydown=e=>{if(e.key==="Enter")go()}}
+function renderSetup(){$("#root").innerHTML=`<div class="login"><div class="lbox"><div class="brand" style="font-size:18px">${logo}${NAMA}</div><h1 style="font-size:24px;margin-top:22px">Buat Akun Admin</h1><p style="color:var(--mut);margin:4px 0 0">Akun pertama ini menjadi admin. Setelah itu, semua yang mendaftar otomatis menjadi siswa.</p><label>ID admin</label><input id="ai" autocomplete="off"><label>Password</label><input id="ap" type="password"><label>Ulangi password</label><input id="aq" type="password"><div class="err" id="ae"></div><button class="btn full" id="ag">Buat Akun Admin</button></div></div>`;
+ $("#ag").onclick=()=>{const i=$("#ai").value.trim().toUpperCase(),p=$("#ap").value,e=$("#ae");
+  if(!/^[A-Z0-9]{3,}$/.test(i)||/^S\d+$/.test(i))return e.textContent="ID admin minimal 3 huruf/angka dan tidak boleh berbentuk S001.";
+  if(p.length<4)return e.textContent="Password minimal 4 karakter.";
+  if(p!==$("#aq").value)return e.textContent="Password tidak sama.";
+  DB.admin={id:i,pw:p};simpan();location.hash="login";route()}}
+function renderDaftar(){const b=$("#root");b.innerHTML=`<div class="login"><div class="lbox" id="lb">
+ <div class="brand" style="font-size:18px">${logo}${NAMA}</div>
+ <h1 style="font-size:24px;margin-top:22px">Daftar Akun Siswa</h1>
+ <label>Nama lengkap</label><input id="dn"><label>Kelas</label><input id="dk" placeholder="Contoh: VII-A">
+ <label>Password</label><input id="dp" type="password"><label>Ulangi password</label><input id="dq" type="password">
+ <div class="err" id="de"></div><button class="btn full" id="dg">Daftar</button>
+ <p style="text-align:center;margin:16px 0 0"><a href="#login" style="color:var(--pri)">Sudah punya akun? Masuk</a></p></div></div>`;
+ $("#dg").onclick=()=>{const n=$("#dn").value.trim(),k=$("#dk").value.trim(),p=$("#dp").value,e=$("#de");
+  if(!n||!k)return e.textContent="Nama dan kelas wajib diisi.";
+  if(p.length<4)return e.textContent="Password minimal 4 karakter.";
+  if(p!==$("#dq").value)return e.textContent="Password tidak sama.";
+  const id=api.tambahSiswa(n,k,p);
+  $("#lb").innerHTML=`<div class="brand" style="font-size:18px">${logo}${NAMA}</div><h1 style="font-size:22px;margin-top:22px">Akun berhasil dibuat</h1><p>ID nasabah Anda:</p><div class="calc"><b>${id}</b></div><p style="color:var(--mut)">Catat ID ini. Gunakan ID dan password Anda untuk masuk.</p><a class="btn full" href="#login" style="text-decoration:none">Ke halaman masuk</a>`}}
+
+function route(){const h=location.hash.slice(1)||"login",u=auth.user;
+ if(!u&&!DB.admin)return renderSetup();
+ if(h==="daftar"&&!u)return renderDaftar();
+ if(!u||h==="login"){auth.user=null;return renderLogin()}
+ if(u.role==="siswa"&&!api.cari(u.id)){auth.user=null;return renderLogin()}
+ const nav=u.role==="admin"?ADMIN:[["beranda","Beranda Saya","home"],["profil","Profil Saya","user"]];
+ const cur=nav.find(n=>n[0]===h)||nav[0];if(cur[0]!==h){location.hash=cur[0];return}
+ ARM=null;RST=false;
+ $("#root").innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand">${logo}${NAMA}</div>
+ ${nav.map(n=>`<a href="#${n[0]}" class="${n[0]===h?"on":""}">${ic(n[2])}${n[1]}</a>`).join("")}<div class="sp"></div>
+ <a id="lo">${ic("out")}Logout</a></aside><div class="scrim" id="scr"></div>
+ <main class="main"><div class="top"><button class="menu" id="mn" aria-label="Menu">${ic("menu")}</button><h1>${cur[1]}</h1><span class="tag">${u.role==="admin"?"Admin":"Siswa"}</span>${u.role==="siswa"?avatar(api.cari(u.id),34):""}</div>${pages[h]()}</main></div>`;
+ const tg=o=>{$("#side").classList.toggle("open",o);$("#scr").classList.toggle("open",o)};
+ $("#mn").onclick=()=>tg(true);$("#scr").onclick=()=>tg(false);
+ $("#lo").onclick=()=>{auth.user=null;location.hash="login";route()};
+ (inits[h]||(()=>{}))()}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
